@@ -400,5 +400,105 @@
       });
     }
   </script>
+<!-- HAKAN TECH - Free Stuff Section (Games, Apps, Snapchat Star) -->
+<section id="free-stuff-section" style="max-width:760px;margin:24px auto;padding:22px;border-radius:18px;background:#121620;color:#f3f4f6;font-family:system-ui,-apple-system,sans-serif;border:1px solid rgba(255,255,255,0.12);">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+    <h2 id="free-title" style="margin:0;font-size:1.3rem;">بەشێ تشتێن بێ بەرامبەر</h2>
+    <div style="display:flex;gap:6px;">
+      <button type="button" onclick="setFreeLang('badini')" style="padding:6px 10px;border-radius:8px;border:none;cursor:pointer;background:#facc15;color:#111;font-weight:700;">بادینی</button>
+      <button type="button" onclick="setFreeLang('sorani')" style="padding:6px 10px;border-radius:8px;border:none;cursor:pointer;background:#38bdf8;color:#111;font-weight:700;">سۆرانی</button>
+      <button type="button" onclick="setFreeLang('en')" style="padding:6px 10px;border-radius:8px;border:none;cursor:pointer;background:#a78bfa;color:#111;font-weight:700;">EN</button>
+    </div>
+  </div>
+
+  <p id="free-desc" style="margin:0 0 18px;line-height:1.65;color:#cbd5e1;">
+    ل ڤێرە دشێی ب سادەیی بگەهیە بەشێن یاری، بەرنامە، و زانیاریێن ستێرا سناپی.
+  </p>
+
+  <div id="free-cards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+    <div style="padding:16px;border-radius:14px;background:#1b2232;border:1px solid rgba(255,255,255,0.08);">
+      <h3 class="card-games-title" style="margin:0 0 8px;font-size:1.05rem;color:#facc15;">یاریێن بێ بەرامبەر</h3>
+      <p class="card-games-desc" style="margin:0 0 12px;font-size:0.92rem;line-height:1.55;color:#d1d5db;">لیستە و لینکێن یاریێن سڤک و بێ بەرامبەر بۆ مۆبایلێ.</p>
+      <a href="#games" class="card-games-btn" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#facc15;color:#111;text-decoration:none;font-weight:700;font-size:0.88rem;">ڤەکرنا یاریان</a>
+    </div>
+
+    <div style="padding:16px;border-radius:14px;background:#1b2232;border:1px solid rgba(255,255,255,0.08);">
+      <h3 class="card-apps-title" style="margin:0 0 8px;font-size:1.05rem;color:#38bdf8;">بەرنامەیێن بێ بەرامبەر</h3>
+      <p class="card-apps-desc" style="margin:0 0 12px;font-size:0.92rem;line-height:1.55;color:#d1d5db;">بەرنامە و کەرەستەیێن ب مفایێن بێ بەرامبەر بۆ iOS و گشتی.</p>
+      <a href="#apps" class="card-apps-btn" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#38bdf8;color:#111;text-decoration:none;font-weight:700;font-size:0.88rem;">ڤەکرنا بەرنامەیان</a>
+    </div>
+
+    <div style="padding:16px;border-radius:14px;background:#1b2232;border:1px solid rgba(255,255,255,0.08);">
+      <h3 class="card-snap-title" style="margin:0 0 8px;font-size:1.05rem;color:#fde047;">ستێرا سناپی (Snapchat Star)</h3>
+      <p class="card-snap-desc" style="margin:0 0 12px;font-size:0.92rem;line-height:1.55;color:#d1d5db;">رێنمایی و مەرجێن گەهشتن ب ستێرا سناپی و گەشەپێدانا هەژمارێ.</p>
+      <a href="https://help.snapchat.com/" target="_blank" rel="noopener noreferrer" class="card-snap-btn" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#fde047;color:#111;text-decoration:none;font-weight:700;font-size:0.88rem;">زانیاریێن سناپی</a>
+    </div>
+  </div>
+</section>
+
+<script>
+const freeStuffData = {
+  badini: {
+    dir: "rtl",
+    title: "بەشێ تشتێن بێ بەرامبەر",
+    desc: "ل ڤێرە دشێی ب سادەیی بگەهیە بەشێن یاری، بەرنامە، و زانیاریێن ستێرا سناپی.",
+    gamesTitle: "یاریێن بێ بەرامبەر",
+    gamesDesc: "لیستە و لینکێن یاریێن سڤک و بێ بەرامبەر بۆ مۆبایلێ.",
+    gamesBtn: "ڤەکرنا یاریان",
+    appsTitle: "بەرنامەیێن بێ بەرامبەر",
+    appsDesc: "بەرنامە و کەرەستەیێن ب مفایێن بێ بەرامبەر بۆ iOS و گشتی.",
+    appsBtn: "ڤەکرنا بەرنامەیان",
+    snapTitle: "ستێرا سناپی (Snapchat Star)",
+    snapDesc: "رێنمایی و مەرجێن گەهشتن ب ستێرا سناپی و گەشەپێدانا هەژمارێ.",
+    snapBtn: "زانیاریێن سناپی"
+  },
+  sorani: {
+    dir: "rtl",
+    title: "بەشی شتە بەخۆڕاییەکان",
+    desc: "لێرە دەتوانیت بە ئاسانی بگەیتە بەشەکانی یاری، بەرنامە و زانیارییەکانی ئەستێرەی سناپچات.",
+    gamesTitle: "یارییە بەخۆڕاییەکان",
+    gamesDesc: "لیست و لینکی یارییە سووک و بەخۆڕاییەکان بۆ مۆبایل.",
+    gamesBtn: "کردنەوەی یارییەکان",
+    appsTitle: "بەرنامە بەخۆڕاییەکان",
+    appsDesc: "بەرنامە و ئامرازە بەسوودە بەخۆڕاییەکان بۆ iOS و گشتی.",
+    appsBtn: "کردنەوەی بەرنامەکان",
+    snapTitle: "ئەستێرەی سناپچات (Snapchat Star)",
+    snapDesc: "ڕێنمایی و مەرجەکانی گەیشتن بە ئەستێرەی سناپچات و گەشەپێدانی هەژمار.",
+    snapBtn: "زانیاری سناپچات"
+  },
+  en: {
+    dir: "ltr",
+    title: "Free Stuff Hub",
+    desc: "Quickly access free games, free apps, and Snapchat Star guides in one clean section.",
+    gamesTitle: "Free Games",
+    gamesDesc: "Curated links and picks for lightweight free mobile games.",
+    gamesBtn: "Open Games",
+    appsTitle: "Free Apps",
+    appsDesc: "Useful free tools and apps for iOS and everyday use.",
+    appsBtn: "Open Apps",
+    snapTitle: "Snapchat Star",
+    snapDesc: "Tips and requirements for growing toward Snapchat Star status.",
+    snapBtn: "Snapchat Guide"
+  }
+};
+
+function setFreeLang(lang) {
+  const d = freeStuffData[lang];
+  const sec = document.getElementById("free-stuff-section");
+  sec.setAttribute("dir", d.dir);
+  document.getElementById("free-title").textContent = d.title;
+  document.getElementById("free-desc").textContent = d.desc;
+  sec.querySelector(".card-games-title").textContent = d.gamesTitle;
+  sec.querySelector(".card-games-desc").textContent = d.gamesDesc;
+  sec.querySelector(".card-games-btn").textContent = d.gamesBtn;
+  sec.querySelector(".card-apps-title").textContent = d.appsTitle;
+  sec.querySelector(".card-apps-desc").textContent = d.appsDesc;
+  sec.querySelector(".card-apps-btn").textContent = d.appsBtn;
+  sec.querySelector(".card-snap-title").textContent = d.snapTitle;
+  sec.querySelector(".card-snap-desc").textContent = d.snapDesc;
+  sec.querySelector(".card-snap-btn").textContent = d.snapBtn;
+}
+</script>
+
 </body>
 </html>
