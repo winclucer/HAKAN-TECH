@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAKAN TECH</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .lang-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .lang-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 16px;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      color: #ffffff;
+    }
+
+    .tag {
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .tag.ipa {
+      background: rgba(168, 85, 247, 0.15);
+      color: #c084fc;
+    }
+
+    .tag.zip {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+    }
+
+    .tag.game {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+    }
+
+    .tag.file {
+      background: rgba(236, 72, 153, 0.15);
+      color: #f472b6;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #cbd5e1;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- گۆڕینا زمانی -->
+    <div class="lang-bar">
+      <button type="button" class="lang-btn active" onclick="setLang('badini', this)">بادینی</button>
+      <button type="button" class="lang-btn" onclick="setLang('sorani', this)">سۆرانی</button>
+      <button type="button" class="lang-btn" onclick="setLang('en', this)">English</button>
+    </div>
+
+    <header>
+      <h1>HAKAN TECH</h1>
+      <p id="subtitle">جهێ هەمی بەرنامە، یاری، فایل، بابەت و کارێن من</p>
+    </header>
+
+    <input type="text" id="searchInput" class="search-box" placeholder="ل تشتەکێ بگەڕێ د HAKAN TECH دا..." onkeyup="filterItems()" />
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" id="tab-all" onclick="filterCategory('all', this)">هەمی</button>
+      <button type="button" class="tab-btn" id="tab-apps" onclick="filterCategory('apps', this)">بەرنامە (Apps)</button>
+      <button type="button" class="tab-btn" id="tab-games" onclick="filterCategory('games', this)">یاری (Games)</button>
+      <button type="button" class="tab-btn" id="tab-files" onclick="filterCategory('files', this)">فایل (IPA / ZIP / APK / PDF...)</button>
+      <button type="button" class="tab-btn" id="tab-notes" onclick="filterCategory('notes', this)">بابەت و تێبینی</button>
+    </div>
+
+    <div class="items" id="itemsContainer">
+      <!-- بەرنامەیێ ئێکێ (IPA) -->
+      <div class="card" data-category="apps">
+        <div class="card-top">
+          <h2 data-badini="بەرنامەیێ ئایفۆنێ ١" data-sorani="ئەپڵیکەیشنی ئایفۆن ١" data-en="iPhone App 1">بەرنامەیێ ئایفۆنێ ١</h2>
+          <span class="tag ipa">IPA • بەرنامە</span>
+        </div>
+        <div class="meta" data-badini="وەشان: v2.4 • قەبارە: 85 MB • جۆر: IPA" data-sorani="وەشان: v2.4 • قەبارە: 85 MB • جۆر: IPA" data-en="Version: v2.4 • Size: 85 MB • Type: IPA">وەشان: v2.4 • قەبارە: 85 MB • جۆر: IPA</div>
+        <p data-badini="بەرنامەکێ تایبەت بۆ ئایفۆنێ ب شێوەیێ IPA ئامادەیە بۆ دابەزاندنێ." data-sorani="ئەپێکی تایبەت بۆ ئایفۆن بە فۆرماتی IPA ئامادەیە بۆ داگرتن." data-en="Special iPhone app ready in IPA format for download.">بەرنامەکێ تایبەت بۆ ئایفۆنێ ب شێوەیێ IPA ئامادەیە بۆ دابەزاندنێ.</p>
+        <a href="https://example.com/app1.ipa" class="btn" data-badini="داگرتنا IPA" data-sorani="داگرتنی IPA" data-en="Download IPA">داگرتنا IPA</a>
+      </div>
+
+      <!-- بەرنامەیێ دووێ (IPA) -->
+      <div class="card" data-category="apps">
+        <div class="card-top">
+          <h2 data-badini="بەرنامەیێ دەستکاریکرنا وێنە و ڤیدیۆیان" data-sorani="ئەپی دەستکاریکردنی وێنە و ڤیدیۆ" data-en="Photo & Video Editor">بەرنامەیێ دەستکاریکرنا وێنە و ڤیدیۆیان</h2>
+          <span class="tag ipa">IPA • بەرنامە</span>
+        </div>
+        <div class="meta" data-badini="وەشان: v5.1 • قەبارە: 120 MB • جۆر: IPA" data-sorani="وەشان: v5.1 • قەبارە: 120 MB • جۆر: IPA" data-en="Version: v5.1 • Size: 120 MB • Type: IPA">وەشان: v5.1 • قەبارە: 120 MB • جۆر: IPA</div>
+        <p data-badini="هەمی تایبەتمەندیێن پرۆ تێدا ڤەکرینە و بێ کێشە کار دکەت." data-sorani="هەموو تایبەتمەندییەکانی پڕۆ کراوەتەوە و بێ کێشە کار دەکات." data-en="All pro features unlocked and runs smoothly.">هەمی تایبەتمەندیێن پرۆ تێدا ڤەکرینە و بێ کێشە کار دکەت.</p>
+        <a href="https://example.com/app2.ipa" class="btn" data-badini="داگرتنا IPA" data-sorani="داگرتنی IPA" data-en="Download IPA">داگرتنا IPA</a>
+      </div>
+
+      <!-- بەرنامەیێ سێیێ (App / Tool) -->
+      <div class="card" data-category="apps">
+        <div class="card-top">
+          <h2 data-badini="ئامرازێ رێڤەبرنا فایلان" data-sorani="ئامرازی بەڕێوەبردنی فایل" data-en="File Manager Tool">ئامرازێ رێڤەبرنا فایلان</h2>
+          <span class="tag">APP</span>
+        </div>
+        <div class="meta" data-badini="وەشان: v1.8 • قەبارە: 45 MB • جۆر: IPA" data-sorani="وەشان: v1.8 • قەبارە: 45 MB • جۆر: IPA" data-en="Version: v1.8 • Size: 45 MB • Type: IPA">وەشان: v1.8 • قەبارە: 45 MB • جۆر: IPA</div>
+        <p data-badini="بۆ ڤەکرنا فایلێن ZIP و رێکخستنا فایلان ل سەر مۆبایلێ." data-sorani="بۆ کردنەوەی فایلەکانی ZIP و ڕێکخستنی فایلەکان لە مۆبایل." data-en="For opening ZIP files and organizing files on mobile.">بۆ ڤەکرنا فایلێن ZIP و رێکخستنا فایلان ل سەر مۆبایلێ.</p>
+        <a href="https://example.com/app3.ipa" class="btn" data-badini="داگرتنا بەرنامەی" data-sorani="داگرتنی ئەپ" data-en="Download App">داگرتنا بەرنامەی</a>
+      </div>
+
+      <!-- یاریا ئێکێ -->
+      <div class="card" data-category="games">
+        <div class="card-top">
+          <h2 data-badini="یاریا سەرکێشیێ ١" data-sorani="یاری سەرکێشی ١" data-en="Adventure Game 1">یاریا سەرکێشیێ ١</h2>
+          <span class="tag game">GAME • IPA</span>
+        </div>
+        <div class="meta" data-badini="وەشان: v3.0 • قەبارە: 210 MB • جۆر: IPA" data-sorani="وەشان: v3.0 • قەبارە: 210 MB • جۆر: IPA" data-en="Version: v3.0 • Size: 210 MB • Type: IPA">وەشان: v3.0 • قەبارە: 210 MB • جۆر: IPA</div>
+        <p data-badini="یاریەکا خۆش و ب هێز، بێ کێشە کار دکەت." data-sorani="یارییەکی خۆش و چێژبەخش کە بێ کێشە کار دەکات." data-en="Fun action game that runs smoothly.">یاریەکا خۆش و ب هێز، بێ کێشە کار دکەت.</p>
+        <a href="https://example.com/game1.ipa" class="btn" data-badini="داگرتنا یاریێ" data-sorani="داگرتنی یاری" data-en="Download Game">داگرتنا یاریێ</a>
+      </div>
+
+      <!-- یاریا دووێ -->
+      <div class="card" data-category="games">
+        <div class="card-top">
+          <h2 data-badini="یاریا پێشبڕکێ و ئۆتۆمۆبێلان" data-sorani="یاری پێشبڕکێ و ئۆتۆمۆبێل" data-en="Racing Game">یاریا پێشبڕکێ و ئۆتۆمۆبێلان</h2>
+          <span class="tag game">GAME • ZIP</span>
+        </div>
+        <div class="meta" data-badini="وەشان: v1.5 • قەبارە: 340 MB • جۆر: ZIP" data-sorani="وەشان: v1.5 • قەبارە: 340 MB • جۆر: ZIP" data-en="Version: v1.5 • Size: 340 MB • Type: ZIP">وەشان: v1.5 • قەبارە: 340 MB • جۆر: ZIP</div>
+        <p data-badini="پاکێجا یاریێ ب شێوەیێ ZIP بۆ داگرتن و دامەزراندنێ." data-sorani="پاکێجی یاری بە شێوەی ZIP بۆ داگرتن و دامەزراندن." data-en="Game package in ZIP format ready to download.">پاکێجا یاریێ ب شێوەیێ ZIP بۆ داگرتن و دامەزراندنێ.</p>
+        <a href="https://example.com/game2.zip" class="btn" data-badini="داگرتنا یاریێ" data-sorani="داگرتنی یاری" data-en="Download Game">داگرتنا یاریێ</a>
+      </div>
+
+      <!-- فایلێ ZIP -->
+      <div class="card" data-category="files">
+        <div class="card-top">
+          <h2 data-badini="پاکێجا فایلێن گرنگ" data-sorani="پاکێجی فایلە گرنگەکان" data-en="Important Files Pack">پاکێجا فایلێن گرنگ</h2>
+          <span class="tag zip">ZIP</span>
+        </div>
+        <div class="meta" data-badini="قەبارە: 64 MB • جۆر: .ZIP" data-sorani="قەبارە: 64 MB • جۆر: .ZIP" data-en="Size: 64 MB • Type: .ZIP">قەبارە: 64 MB • جۆر: .ZIP</div>
+        <p data-badini="فایلەکێ کۆمکری ب شێوەیێ ZIP تێدا چەندین ئامراز و فایل هەنە." data-sorani="فایلێکی کۆکراوە بە فۆرماتی ZIP کە چەندین ئامراز و فایلی تێدایە." data-en="Compressed ZIP archive with useful tools and files.">فایلەکێ کۆمکری ب شێوەیێ ZIP تێدا چەندین ئامراز و فایل هەنە.</p>
+        <a href="https://example.com/files.zip" class="btn" data-badini="داگرتنا ZIP" data-sorani="داگرتنی ZIP" data-en="Download ZIP">داگرتنا ZIP</a>
+      </div>
+
+      <!-- فایلێن دی (APK / RAR / PDF) -->
+      <div class="card" data-category="files">
+        <div class="card-top">
+          <h2 data-badini="فایلێن جۆراوجۆر (APK, RAR, PDF)" data-sorani="فایلە جۆراوجۆرەکان (APK, RAR, PDF)" data-en="Various Files (APK, RAR, PDF)">فایلێن جۆراوجۆر (APK, RAR, PDF)</h2>
+          <span class="tag file">ALL FILES</span>
+        </div>
+        <div class="meta" data-badini="جۆرێن پشتگیریکری: .IPA • .ZIP • .APK • .RAR • .PDF" data-sorani="جۆرە پشتگیریکراوەکان: .IPA • .ZIP • .APK • .RAR • .PDF" data-en="Supported types: .IPA • .ZIP • .APK • .RAR • .PDF">جۆرێن پشتگیریکری: .IPA • .ZIP • .APK • .RAR • .PDF</div>
+        <p data-badini="دشێی هەر جۆرە فایلەکێ دی (وەکی APK، RAR، PDF، MP4، دگەل داگرتنا راستەوخۆ) ل ڤێرێ دابنێی." data-sorani="دەتوانیت هەر جۆرە فایلێکی تر (وەک APK، RAR، PDF، MP4) لێرە دابنێیت." data-en="You can add any file type here (APK, RAR, PDF, MP4, etc.).">دشێی هەر جۆرە فایلەکێ دی (وەکی APK، RAR، PDF، MP4، دگەل داگرتنا راستەوخۆ) ل ڤێرێ دابنێی.</p>
+        <a href="https://example.com/archive.rar" class="btn" data-badini="داگرتنا فایلی" data-sorani="داگرتنی فایل" data-en="Download File">داگرتنا فایلی</a>
+      </div>
+
+      <!-- بابەت و تێبینی -->
+      <div class="card" data-category="notes">
+        <div class="card-top">
+          <h2 data-badini="چاوا بەرنامێن IPA دابەزینی؟" data-sorani="چۆن فایلەکانی IPA دادەبەزێنیت؟" data-en="How to Install IPA Files?">چاوا بەرنامێن IPA دابەزینی؟</h2>
+          <span class="tag">بابەت</span>
+        </div>
+        <p data-badini="پشتی داگرتنا فایلێ IPA ژ HAKAN TECH، ب رێکا بەرنامێ ESign، Scarlet یان AltStore ل سەر ئایفۆنێ خۆ دابەزینە." data-sorani="دوای داگرتنی فایلی IPA لە HAKAN TECH، لە ڕێگەی ئەپی ESign، Scarlet یان AltStore لەسەر ئایفۆن دایبەزێنە." data-en="After downloading the IPA file from HAKAN TECH, install it on iPhone via ESign, Scarlet, or AltStore.">پشتی داگرتنا فایلێ IPA ژ HAKAN TECH، ب رێکا بەرنامێ ESign، Scarlet یان AltStore ل سەر ئایفۆنێ خۆ دابەزینە.</p>
+      </div>
+    </div>
+
+    <footer id="footerText">
+      © HAKAN TECH — هەمی ماف پاراستینە
+    </footer>
+  </div>
+
+  <script>
+    const uiText = {
+      badini: {
+        dir: 'rtl',
+        lang: 'ku',
+        subtitle: 'جهێ هەمی بەرنامە، یاری، فایل، بابەت و کارێن من',
+        searchPlaceholder: 'ل تشتەکێ بگەڕێ د HAKAN TECH دا...',
+        all: 'هەمی',
+        apps: 'بەرنامە (Apps)',
+        games: 'یاری (Games)',
+        files: 'فایل (IPA / ZIP / APK / PDF...)',
+        notes: 'بابەت و تێبینی',
+        footer: '© HAKAN TECH — هەمی ماف پاراستینە'
+      },
+      sorani: {
+        dir: 'rtl',
+        lang: 'ckb',
+        subtitle: 'شوێنی هەموو ئەپ، یاری، فایل، بابەت و کارەکانی من',
+        searchPlaceholder: 'بەدوای شتێکدا بگەڕێ لە HAKAN TECH...',
+        all: 'هەموو',
+        apps: 'بەرنامە (Apps)',
+        games: 'یاری (Games)',
+        files: 'فایل (IPA / ZIP / APK / PDF...)',
+        notes: 'بابەت و تێبینی',
+        footer: '© HAKAN TECH — هەموو مافێک پارێزراوە'
+      },
+      en: {
+        dir: 'ltr',
+        lang: 'en',
+        subtitle: 'All my apps, games, files, notes, and projects in one place',
+        searchPlaceholder: 'Search in HAKAN TECH...',
+        all: 'All',
+        apps: 'Apps',
+        games: 'Games',
+        files: 'Files (IPA / ZIP / APK / PDF...)',
+        notes: 'Notes',
+        footer: '© HAKAN TECH — All rights reserved'
+      }
+    };
+
+    let currentLang = 'badini';
+    let currentCategory = 'all';
+
+    function setLang(lang, btn) {
+      currentLang = lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const t = uiText[lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = t.lang;
+
+      document.getElementById('subtitle').innerText = t.subtitle;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('tab-all').innerText = t.all;
+      document.getElementById('tab-apps').innerText = t.apps;
+      document.getElementById('tab-games').innerText = t.games;
+      document.getElementById('tab-files').innerText = t.files;
+      document.getElementById('tab-notes').innerText = t.notes;
+      document.getElementById('footerText').innerText = t.footer;
+
+      document.querySelectorAll('[data-badini]').forEach(el => {
+        el.innerText = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function filterCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function filterItems() {
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchText = document.getElementById('searchInput').value.toLowerCase();
+      const cards = document.querySelectorAll('.card');
+
+      cards.forEach(card => {
+        const category = card.getAttribute('data-category');
+        const text = card.innerText.toLowerCase();
+        const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+        const matchesSearch = text.includes(searchText);
+
+        card.style.display = (matchesCategory && matchesSearch) ? 'block' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
